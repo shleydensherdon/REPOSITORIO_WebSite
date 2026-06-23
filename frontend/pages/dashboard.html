@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="../assets/images/logo.svg" alt="Logo" class="sidebar-logo">
+                <h3>MeuApp</h3>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="active"><a href="#">📊 Dashboard</a></li>
+                <li><a href="perfil.html">👤 Perfil</a></li>
+                <li><a href="#">📁 Projetos</a></li>
+                <li><a href="#">⚙️ Configurações</a></li>
+                <li><a href="#" id="logoutBtn">🚪 Sair</a></li>
+            </ul>
+        </nav>
+
+        <main class="dashboard-content">
+            <header class="dashboard-header">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span id="userName">Usuário</span>
+                    <img src="../assets/images/avatar.jpg" alt="Avatar" class="avatar" onerror="this.src='../assets/images/logo.svg'">
+                </div>
+            </header>
+
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Total Usuários</h3>
+                    <p class="card-number" id="totalUsers">0</p>
+                    <span class="card-trend">↑ 12%</span>
+                </div>
+                <div class="card">
+                    <h3>Projetos Ativos</h3>
+                    <p class="card-number">0</p>
+                    <span class="card-trend">↑ 8%</span>
+                </div>
+                <div class="card">
+                    <h3>Tarefas</h3>
+                    <p class="card-number">0</p>
+                    <span class="card-trend">↓ 3%</span>
+                </div>
+            </div>
+
+            <div class="dashboard-table">
+                <h2>Atividades Recentes</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuário</th>
+                            <th>Ação</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activityTable">
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #718096; padding: 20px;">
+                                Carregando atividades...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- ADICIONAR API CLIENT -->
+    <script src="../js/api.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

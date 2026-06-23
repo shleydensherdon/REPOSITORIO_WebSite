@@ -1,0 +1,669 @@
+/* ============================================
+   GALERIA.CSS - VISUAL MELHORADO
+   ============================================ */
+
+.galeria-container {
+    padding: 20px;
+    background: white;
+    border-radius: 16px;
+}
+
+/* ============================================
+   HEADER DA GALERIA
+   ============================================ */
+
+.galeria-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.galeria-header h2 {
+    color: #1a202c;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.galeria-header .foto-count {
+    background: #edf2f7;
+    color: #4a5568;
+    font-size: 0.8rem;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.galeria-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-upload-galeria {
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-upload-galeria:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-ordenar {
+    padding: 10px 20px;
+    background: #edf2f7;
+    color: #4a5568;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-ordenar:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   GRID DE FOTOS (MASONRY STYLE)
+   ============================================ */
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.galeria-item {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    background: #f7fafc;
+    aspect-ratio: 1 / 1;
+}
+
+.galeria-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    z-index: 10;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.galeria-item:hover img {
+    transform: scale(1.05);
+}
+
+.galeria-item .item-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7) 60%);
+    padding: 20px 15px 15px;
+    color: white;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.galeria-item:hover .item-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.galeria-item .item-overlay p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.galeria-item .item-overlay .item-date {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    display: block;
+    margin-top: 4px;
+}
+
+.galeria-item .item-checkbox {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.galeria-item:hover .item-checkbox {
+    opacity: 1;
+}
+
+/* ============================================
+   ESTADO VAZIO
+   ============================================ */
+
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: #718096;
+    grid-column: 1 / -1;
+}
+
+.empty-state .empty-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.empty-state h3 {
+    color: #2d3748;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.empty-state p {
+    color: #a0aec0;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   MODAL DE UPLOAD MELHORADO
+   ============================================ */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    width: 92%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f7fafc;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #1a202c;
+    font-size: 1.3rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #a0aec0;
+    transition: all 0.3s ease;
+    padding: 0 8px;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #e53e3e;
+    transform: rotate(90deg);
+}
+
+/* ============================================
+   UPLOAD AREA
+   ============================================ */
+
+.upload-area {
+    border: 2px dashed #e2e8f0;
+    border-radius: 14px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f7fafc;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+    border-color: #667eea;
+    background: #ebf4ff;
+    transform: scale(1.01);
+}
+
+.upload-icon {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.upload-area p {
+    color: #4a5568;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.upload-hint {
+    color: #a0aec0 !important;
+    font-size: 0.8rem !important;
+    font-weight: 400 !important;
+}
+
+.btn-selecionar {
+    padding: 10px 30px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-selecionar:hover {
+    background: #5a67d8;
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* ============================================
+   PREVIEW LIST
+   ============================================ */
+
+.preview-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.preview-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.preview-item .preview-remove {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-item .preview-remove:hover {
+    background: #e53e3e;
+    transform: scale(1.1);
+}
+
+/* ============================================
+   UPLOAD OPTIONS
+   ============================================ */
+
+.upload-options {
+    margin: 20px 0;
+}
+
+.upload-options .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #4a5568;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+.upload-options .checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #667eea;
+    cursor: pointer;
+}
+
+.upload-options .input-group {
+    margin-top: 15px;
+}
+
+.upload-options .input-group label {
+    display: block;
+    color: #4a5568;
+    font-weight: 500;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.upload-options .input-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease;
+}
+
+.upload-options .input-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn-submit-upload {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-submit-upload:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+}
+
+.btn-submit-upload:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================
+   MODAL DE VISUALIZAÇÃO
+   ============================================ */
+
+.modal-view .modal-content {
+    max-width: 1100px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    align-items: start;
+    position: relative;
+}
+
+@media (max-width: 900px) {
+    .modal-view .modal-content {
+        grid-template-columns: 1fr;
+        max-width: 800px;
+    }
+}
+
+.view-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.view-image-container {
+    position: relative;
+    width: 100%;
+    max-height: 75vh;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f7fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.view-image-container img {
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+    cursor: zoom-in;
+    display: block;
+    margin: 0 auto;
+}
+
+.view-image-container.zoomed img {
+    transform: scale(1.8);
+    cursor: zoom-out;
+}
+
+.modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 60;
+    transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.modal-nav:hover {
+    background: rgba(0,0,0,0.65);
+    transform: translateY(-50%) scale(1.03);
+}
+
+.modal-nav.prev { left: 12px; }
+.modal-nav.next { right: 12px; }
+
+.view-details {
+    width: 100%;
+    padding: 0;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.view-details h3 {
+    color: #1a202c;
+    font-size: 1.2rem;
+    margin: 0 0 5px;
+}
+
+.view-details .view-date {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    margin: 0 0 15px;
+}
+
+.view-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.view-actions button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-download {
+    background: #667eea;
+    color: white;
+}
+
+.btn-download:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-delete {
+    background: #fc8181;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #e53e3e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(229, 62, 62, 0.3);
+}
+
+/* ============================================
+   TOAST / NOTIFICAÇÕES
+   ============================================ */
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    z-index: 9999;
+    animation: slideUp 0.4s ease;
+    max-width: 400px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.toast.success {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+}
+
+.toast.error {
+    background: linear-gradient(135deg, #fc8181, #e53e3e);
+}
+
+.toast.info {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* ============================================
+   RESPONSIVO GALERIA
+   ============================================ */
+
+@media (max-width: 768px) {
+    .galeria-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+    
+    .galeria-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .galeria-actions {
+        flex-direction: column;
+    }
+    
+    .galeria-actions button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .galeria-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 10px;
+    }
+    
+    .modal-content {
+        padding: 20px;
+        width: 96%;
+    }
+    
+    .upload-area {
+        padding: 25px 15px;
+    }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="../assets/images/logo.svg" alt="Logo" class="sidebar-logo">
+                <h3>MeuApp</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">📊 Dashboard</a></li>
+                <li class="active"><a href="perfil.html">👤 Perfil</a></li>
+                <li><a href="#">📁 Projetos</a></li>
+                <li><a href="#">⚙️ Configurações</a></li>
+                <li><a href="#" id="logoutBtn">🚪 Sair</a></li>
+            </ul>
+        </nav>
+
+        <main class="dashboard-content">
+            <header class="dashboard-header">
+                <h1>Meu Perfil</h1>
+                <div class="user-info">
+                    <span id="userName">Usuário</span>
+                    <img src="../assets/images/avatar.jpg" alt="Avatar" class="avatar" onerror="this.src='../assets/images/logo.svg'">
+                </div>
+            </header>
+
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <img src="../assets/images/avatar.jpg" alt="Avatar" onerror="this.src='../assets/images/logo.svg'">
+                        <button class="btn-upload">Alterar Foto</button>
+                    </div>
+                    
+                    <form id="profileForm" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nome Completo</label>
+                                <input type="text" id="profileNome" required>
+                            </div>
+                            <div class="form-group">
+                                <label>E-mail</label>
+                                <input type="email" id="profileEmail" disabled style="background: #f7fafc; cursor: not-allowed;">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Telefone</label>
+                                <input type="tel" id="profileTelefone" placeholder="(11) 99999-9999">
+                            </div>
+                            <div class="form-group">
+                                <label>Cargo</label>
+                                <input type="text" id="profileCargo" placeholder="Seu cargo">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Bio</label>
+                            <textarea rows="4" id="profileBio" placeholder="Fale um pouco sobre você"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ADICIONAR API CLIENT -->
+    <script src="../js/api.js"></script>
+    <script src="../js/perfil.js"></script>
+</body>
+</html>

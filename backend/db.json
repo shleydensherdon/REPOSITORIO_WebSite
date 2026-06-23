@@ -1,0 +1,382 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "nome": "Administrador",
+      "email": "admin@email.com",
+      "password": "admin123",
+      "telefone": "(11) 99999-9999",
+      "cargo": "Administrador",
+      "bio": "Administrador do sistema de galeria",
+      "status": "ativo",
+      "dataCadastro": "2026-06-19T10:00:00.000Z",
+      "ultimoAcesso": "2026-06-19T15:30:00.000Z",
+      "avatar": "avatar_default.jpg"
+    },
+    {
+      "id": "2",
+      "nome": "Usuário Teste",
+      "email": "usuario@email.com",
+      "password": "123456",
+      "telefone": "(11) 88888-8888",
+      "cargo": "Usuário",
+      "bio": "Usuário comum do sistema",
+      "status": "ativo",
+      "dataCadastro": "2026-06-19T10:30:00.000Z",
+      "ultimoAcesso": "2026-06-19T14:00:00.000Z",
+      "avatar": "avatar_default.jpg"
+    },
+    {
+      "id": "3",
+      "nome": "Maria Silva",
+      "email": "maria@email.com",
+      "password": "maria123",
+      "telefone": "(11) 77777-7777",
+      "cargo": "Designer",
+      "bio": "Designer apaixonada por fotografia",
+      "status": "ativo",
+      "dataCadastro": "2026-06-20T09:00:00.000Z",
+      "ultimoAcesso": null,
+      "avatar": "avatar_default.jpg"
+    },
+    {
+      "id": "4",
+      "nome": "João Pereira",
+      "email": "joao@email.com",
+      "password": "joao123",
+      "telefone": "(11) 66666-6666",
+      "cargo": "Desenvolvedor",
+      "bio": "Desenvolvedor full-stack",
+      "status": "ativo",
+      "dataCadastro": "2026-06-20T10:00:00.000Z",
+      "ultimoAcesso": null,
+      "avatar": "avatar_default.jpg"
+    },
+    {
+      "id": "mqlaz2vecprmc",
+      "nome": "sherdon",
+      "email": "shleydensherdon@gmail.com",
+      "password": "shleyden12",
+      "telefone": "",
+      "cargo": "Usuário",
+      "bio": "",
+      "status": "ativo",
+      "dataCadastro": "2026-06-19T19:09:33.386Z",
+      "ultimoAcesso": "2026-06-19T19:36:46.574Z",
+      "avatar": "avatar_default.jpg"
+    },
+    {
+      "id": "mqlb0muhtkl25",
+      "nome": "shleyden",
+      "email": "sherdon.tchambule@isutc.ac.mz",
+      "password": "shleyden12",
+      "telefone": "",
+      "cargo": "Usuário",
+      "bio": "",
+      "status": "ativo",
+      "dataCadastro": "2026-06-19T19:10:45.929Z",
+      "ultimoAcesso": "2026-06-19T19:16:52.305Z",
+      "avatar": "avatar_default.jpg"
+    }
+  ],
+  "atividades": [
+    {
+      "id": "1",
+      "usuarioId": "1",
+      "usuarioNome": "Administrador",
+      "acao": "Login realizado",
+      "data": "2026-06-19T15:30:00.000Z"
+    },
+    {
+      "id": "2",
+      "usuarioId": "2",
+      "usuarioNome": "Usuário Teste",
+      "acao": "Cadastro realizado",
+      "data": "2026-06-19T10:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "usuarioId": "1",
+      "usuarioNome": "Administrador",
+      "acao": "Upload de foto: praia.jpg",
+      "data": "2026-06-19T16:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "usuarioId": "1",
+      "usuarioNome": "Administrador",
+      "acao": "Upload de foto: montanha.jpg",
+      "data": "2026-06-19T16:15:00.000Z"
+    },
+    {
+      "id": "5",
+      "usuarioId": "2",
+      "usuarioNome": "Usuário Teste",
+      "acao": "Upload de foto: cidade.jpg",
+      "data": "2026-06-19T17:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "usuarioId": "1",
+      "usuarioNome": "Administrador",
+      "acao": "Excluiu foto: praia.jpg",
+      "data": "2026-06-19T18:00:00.000Z"
+    },
+    {
+      "id": "7",
+      "usuarioId": "3",
+      "usuarioNome": "Maria Silva",
+      "acao": "Cadastro realizado",
+      "data": "2026-06-20T09:00:00.000Z"
+    },
+    {
+      "id": "8",
+      "usuarioId": "4",
+      "usuarioNome": "João Pereira",
+      "acao": "Cadastro realizado",
+      "data": "2026-06-20T10:00:00.000Z"
+    },
+    {
+      "id": "9",
+      "usuarioId": "3",
+      "usuarioNome": "Maria Silva",
+      "acao": "Login realizado",
+      "data": "2026-06-20T09:30:00.000Z"
+    },
+    {
+      "id": "10",
+      "usuarioId": "3",
+      "usuarioNome": "Maria Silva",
+      "acao": "Upload de foto: natureza.jpg",
+      "data": "2026-06-20T09:45:00.000Z"
+    },
+    {
+      "id": "mqlaz2vfloziu",
+      "usuarioId": "mqlaz2vecprmc",
+      "usuarioNome": "sherdon",
+      "acao": "Cadastro realizado",
+      "data": "2026-06-19T19:09:33.387Z"
+    },
+    {
+      "id": "mqlb0mukch7n8",
+      "usuarioId": "mqlb0muhtkl25",
+      "usuarioNome": "shleyden",
+      "acao": "Cadastro realizado",
+      "data": "2026-06-19T19:10:45.932Z"
+    },
+    {
+      "id": "mqlb8hjn18lpo",
+      "usuarioId": "mqlb0muhtkl25",
+      "usuarioNome": "shleyden",
+      "acao": "Login realizado",
+      "data": "2026-06-19T19:16:52.307Z"
+    },
+    {
+      "id": "mqlbfb9abztnp",
+      "usuarioId": "mqlaz2vecprmc",
+      "usuarioNome": "sherdon",
+      "acao": "Login realizado",
+      "data": "2026-06-19T19:22:10.750Z"
+    },
+    {
+      "id": "mqlbfyowgx5sx",
+      "usuarioId": "mqlaz2vecprmc",
+      "usuarioNome": "Usuário",
+      "acao": "Upload de foto: IMG-20251102-WA0059.jpg",
+      "data": "2026-06-19T19:22:41.120Z"
+    },
+    {
+      "id": "mqlbni54hze9d",
+      "usuarioId": "mqlaz2vecprmc",
+      "usuarioNome": "sherdon",
+      "acao": "Login realizado",
+      "data": "2026-06-19T19:28:32.920Z"
+    },
+    {
+      "id": "mqlby31stlafk",
+      "usuarioId": "mqlaz2vecprmc",
+      "usuarioNome": "sherdon",
+      "acao": "Login realizado",
+      "data": "2026-06-19T19:36:46.576Z"
+    }
+  ],
+  "fotos": [
+    {
+      "id": "foto1",
+      "userId": "1",
+      "filename": "montanha-1703123456789.jpg",
+      "originalName": "montanha.jpg",
+      "url": "/uploads/montanha-1703123456789.jpg",
+      "description": "Vista incrível da montanha ao pôr do sol",
+      "size": 2456789,
+      "mimetype": "image/jpeg",
+      "dataUpload": "2026-06-19T16:15:00.000Z"
+    },
+    {
+      "id": "foto2",
+      "userId": "2",
+      "filename": "cidade-1703123456790.jpg",
+      "originalName": "cidade.jpg",
+      "url": "/uploads/cidade-1703123456790.jpg",
+      "description": "Vista panorâmica da cidade",
+      "size": 1890234,
+      "mimetype": "image/jpeg",
+      "dataUpload": "2026-06-19T17:00:00.000Z"
+    },
+    {
+      "id": "foto3",
+      "userId": "3",
+      "filename": "natureza-1703123456791.jpg",
+      "originalName": "natureza.jpg",
+      "url": "/uploads/natureza-1703123456791.jpg",
+      "description": "Cachoeira escondida na floresta",
+      "size": 3124567,
+      "mimetype": "image/jpeg",
+      "dataUpload": "2026-06-20T09:45:00.000Z"
+    },
+    {
+      "id": "foto4",
+      "userId": "1",
+      "filename": "flores-1703123456792.jpg",
+      "originalName": "flores.jpg",
+      "url": "/uploads/flores-1703123456792.jpg",
+      "description": "Jardim de flores coloridas",
+      "size": 1567890,
+      "mimetype": "image/jpeg",
+      "dataUpload": "2026-06-20T10:30:00.000Z"
+    },
+    {
+      "id": "foto5",
+      "userId": "4",
+      "filename": "code-1703123456793.jpg",
+      "originalName": "code.jpg",
+      "url": "/uploads/code-1703123456793.jpg",
+      "description": "Código em desenvolvimento",
+      "size": 987654,
+      "mimetype": "image/png",
+      "dataUpload": "2026-06-20T11:00:00.000Z"
+    },
+    {
+      "id": "foto6",
+      "userId": "2",
+      "filename": "pets-1703123456794.jpg",
+      "originalName": "pets.jpg",
+      "url": "/uploads/pets-1703123456794.jpg",
+      "description": "Meus pets favoritos",
+      "size": 2345678,
+      "mimetype": "image/jpeg",
+      "dataUpload": "2026-06-20T11:30:00.000Z"
+    },
+    {
+      "id": "foto7",
+      "userId": "3",
+      "filename": "arte-1703123456795.jpg",
+      "originalName": "arte.jpg",
+      "url": "/uploads/arte-1703123456795.jpg",
+      "description": "Arte moderna abstrata",
+      "size": 1789012,
+      "mimetype": "image/jpeg",
+      "dataUpload": "2026-06-20T12:00:00.000Z"
+    },
+    {
+      "id": "foto8",
+      "userId": "1",
+      "filename": "comida-1703123456796.jpg",
+      "originalName": "comida.jpg",
+      "url": "/uploads/comida-1703123456796.jpg",
+      "description": "Pratos deliciosos",
+      "size": 2890123,
+      "mimetype": "image/jpeg",
+      "dataUpload": "2026-06-20T12:30:00.000Z"
+    },
+    {
+      "id": "foto9",
+      "userId": "4",
+      "filename": "viagem-1703123456797.jpg",
+      "originalName": "viagem.jpg",
+      "url": "/uploads/viagem-1703123456797.jpg",
+      "description": "Viagem dos sonhos",
+      "size": 3456789,
+      "mimetype": "image/jpeg",
+      "dataUpload": "2026-06-20T13:00:00.000Z"
+    },
+    {
+      "id": "foto10",
+      "userId": "2",
+      "filename": "musica-1703123456798.jpg",
+      "originalName": "musica.jpg",
+      "url": "/uploads/musica-1703123456798.jpg",
+      "description": "Instrumentos musicais",
+      "size": 1234567,
+      "mimetype": "image/jpeg",
+      "dataUpload": "2026-06-20T13:30:00.000Z"
+    },
+    {
+      "id": "mqlbfyovc7qae",
+      "userId": "mqlaz2vecprmc",
+      "filename": "3662bf6b-ed8b-4b5d-9995-e21f9a3860dd.jpg",
+      "originalName": "IMG-20251102-WA0059.jpg",
+      "url": "https://seu-dominio.com/uploads/3662bf6b-ed8b-4b5d-9995-e21f9a3860dd.jpg",
+      "description": "legal",
+      "size": 105296,
+      "mimetype": "image/jpeg",
+      "dataUpload": "2026-06-19T19:22:41.119Z"
+    }
+  ],
+  "projetos": [
+    {
+      "id": "1",
+      "nome": "Sistema de Login com Galeria",
+      "descricao": "Sistema completo com autenticação e galeria de fotos",
+      "status": "ativo",
+      "criadorId": "1",
+      "dataCriacao": "2026-06-19T10:00:00.000Z"
+    }
+  ],
+  "tarefas": [
+    {
+      "id": "1",
+      "titulo": "Implementar autenticação",
+      "descricao": "Criar sistema de login e cadastro",
+      "projetoId": "1",
+      "responsavelId": "1",
+      "status": "concluido",
+      "prioridade": "alta",
+      "dataCriacao": "2026-06-19T10:00:00.000Z",
+      "dataConclusao": "2026-06-19T14:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "titulo": "Criar galeria de fotos",
+      "descricao": "Implementar upload, visualização e exclusão de fotos",
+      "projetoId": "1",
+      "responsavelId": "1",
+      "status": "em_andamento",
+      "prioridade": "alta",
+      "dataCriacao": "2026-06-19T11:00:00.000Z",
+      "dataConclusao": null
+    },
+    {
+      "id": "3",
+      "titulo": "Design responsivo",
+      "descricao": "Adaptar layout para todos os dispositivos",
+      "projetoId": "1",
+      "responsavelId": "3",
+      "status": "pendente",
+      "prioridade": "media",
+      "dataCriacao": "2026-06-19T12:00:00.000Z",
+      "dataConclusao": null
+    },
+    {
+      "id": "4",
+      "titulo": "Otimização de imagens",
+      "descricao": "Comprimir imagens no upload",
+      "projetoId": "1",
+      "responsavelId": "4",
+      "status": "pendente",
+      "prioridade": "baixa",
+      "dataCriacao": "2026-06-19T13:00:00.000Z",
+      "dataConclusao": null
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Galeria</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/galeria.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="../assets/images/logo.svg" alt="Logo" class="sidebar-logo">
+                <h3>MeuApp</h3>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="active" data-page="dashboard">
+                    <a href="#" onclick="carregarPagina('dashboard')">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-text">Dashboard</span>
+                    </a>
+                </li>
+                <li data-page="galeria">
+                    <a href="#" onclick="carregarPagina('galeria')">
+                        <span class="menu-icon">🖼️</span>
+                        <span class="menu-text">Galeria</span>
+                        <span class="menu-badge" id="fotosBadge">0</span>
+                    </a>
+                </li>
+                <li data-page="upload">
+                    <a href="#" onclick="carregarPagina('upload')">
+                        <span class="menu-icon">📤</span>
+                        <span class="menu-text">Upload</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="perfil.html">
+                        <span class="menu-icon">👤</span>
+                        <span class="menu-text">Perfil</span>
+                    </a>
+                </li>
+                <li class="menu-divider"></li>
+                <li>
+                    <a href="#" id="logoutBtn">
+                        <span class="menu-icon">🚪</span>
+                        <span class="menu-text">Sair</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1 id="pageTitle">📊 Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <span id="userName">Usuário</span>
+                    <div class="avatar-wrapper">
+                        <img src="../assets/images/avatar.jpg" alt="Avatar" class="avatar" onerror="this.src='../assets/images/logo.svg'">
+                        <span class="avatar-status online"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Área de Conteúdo Dinâmico -->
+            <div id="contentArea" class="content-area">
+                <div class="loading-shimmer">
+                    <div class="shimmer-card"></div>
+                    <div class="shimmer-card"></div>
+                    <div class="shimmer-card"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Upload (Global) -->
+    <div id="uploadModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📤 Upload de Foto</h3>
+                <button class="modal-close" onclick="fecharModalUpload()">&times;</button>
+            </div>
+            
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📸</div>
+                    <p>Arraste suas fotos aqui ou clique para selecionar</p>
+                    <p class="upload-hint">Suporta JPG, PNG, GIF até 5MB</p>
+                    <input type="file" id="fileInput" accept="image/*" multiple hidden>
+                    <button type="button" class="btn-selecionar" onclick="document.getElementById('fileInput').click()">
+                        Selecionar Fotos
+                    </button>
+                </div>
+                
+                <div id="previewList" class="preview-list"></div>
+                
+                <div class="upload-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="compressImage" checked>
+                        <span class="checkmark"></span>
+                        Comprimir imagem (reduz tamanho)
+                    </label>
+                    <div class="input-group">
+                        <label>Descrição (opcional)</label>
+                        <input type="text" id="photoDescription" placeholder="Digite uma descrição para a foto">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit-upload">
+                    <span class="btn-icon">📤</span>
+                    Enviar Fotos
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Visualização (Global) -->
+    <div id="viewModal" class="modal" style="display: none;">
+        <div class="modal-content modal-view">
+            <button class="modal-close" onclick="fecharViewModal()">&times;</button>
+            <div id="viewContent" class="view-content">
+                <div class="view-image-container" onclick="toggleZoom()">
+                    <img id="viewImage" src="" alt="Foto">
+                </div>
+                <div class="view-details">
+                    <h3 id="viewDescription">Descrição</h3>
+                    <p class="view-date" id="viewDate">📅 Data</p>
+                    <div class="view-actions">
+                        <button onclick="baixarFoto()" class="btn-download">
+                            <span class="btn-icon">⬇️</span> Baixar
+                        </button>
+                        <button onclick="excluirFoto()" class="btn-delete">
+                            <span class="btn-icon">🗑️</span> Excluir
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button class="modal-nav prev" onclick="visualizarPrev()" aria-label="Foto anterior">‹</button>
+            <button class="modal-nav next" onclick="visualizarNext()" aria-label="Próxima foto">›</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/api.js"></script>
+    <script src="../js/main-page.js"></script>
+</body>
+</html>

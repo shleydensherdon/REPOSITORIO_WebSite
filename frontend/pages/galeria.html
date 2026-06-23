@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Fotos</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/galeria.css">
+</head>
+<body>
+    <div class="galeria-container">
+        <!-- Header da Galeria -->
+        <div class="galeria-header">
+            <h2>🖼️ Minha Galeria</h2>
+            <div class="galeria-actions">
+                <button onclick="abrirUpload()" class="btn-upload-galeria">
+                    📤 Upload de Fotos
+                </button>
+                <button onclick="ordenarFotos()" class="btn-ordenar">
+                    🔄 Mais Recentes
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid de Fotos -->
+        <div id="galeriaGrid" class="galeria-grid">
+            <div class="loading-spinner" style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px; color: #718096;">Carregando fotos...</p>
+            </div>
+        </div>
+
+        <!-- Modal de Upload -->
+        <div id="uploadModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="modal-close" onclick="fecharModal()">&times;</span>
+                <h3>📤 Upload de Foto</h3>
+                
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📸</div>
+                        <p>Arraste suas fotos aqui ou clique para selecionar</p>
+                        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+                        <button type="button" class="btn-selecionar" onclick="document.getElementById('fileInput').click()">
+                            Selecionar Fotos
+                        </button>
+                    </div>
+                    
+                    <div id="previewList" class="preview-list"></div>
+                    
+                    <div class="upload-options">
+                        <label>
+                            <input type="checkbox" id="compressImage" checked>
+                            Comprimir imagem
+                        </label>
+                        <label>
+                            <input type="text" id="photoDescription" placeholder="Descrição da foto (opcional)">
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit-upload">
+                        📤 Enviar Fotos
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal de Visualização -->
+        <div id="viewModal" class="modal" style="display: none;">
+            <div class="modal-content modal-view">
+                <span class="modal-close" onclick="fecharViewModal()">&times;</span>
+                <div id="viewContent" class="view-content">
+                    <div class="view-image-container" onclick="toggleZoom()">
+                        <img id="viewImage" src="" alt="Foto">
+                    </div>
+                    <div class="view-details">
+                        <h3 id="viewDescription">Descrição</h3>
+                        <p id="viewDate">Data</p>
+                        <div class="view-actions">
+                            <button onclick="baixarFoto()" class="btn-download">⬇️ Baixar</button>
+                            <button onclick="excluirFoto()" class="btn-delete">🗑️ Excluir</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="modal-nav prev" onclick="visualizarPrev()" aria-label="Foto anterior">‹</button>
+                <button class="modal-nav next" onclick="visualizarNext()" aria-label="Próxima foto">›</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/galeria.js"></script>
+</body>
+</html>
